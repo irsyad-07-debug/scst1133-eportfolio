@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | SCST1133 E-Portfolio</title>
+  <meta name="description" content="E-portfolio for SCST1133 Data Engineering Ecosystem.">
+
+  <!-- Applies the saved theme BEFORE the page draws, so it doesn't flash white -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ MENU ============ -->
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#home">Your Name</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
+
+      <nav id="menu" class="menu" aria-label="Main menu">
+        <ul>
+          <li class="has-sub">
+            <button class="sub-toggle" aria-expanded="false">Home</button>
+            <ul class="submenu">
+              <li><a href="#home">Welcome</a></li>
+              <li><a href="#about">About me</a></li>
+              <li><a href="#skills">Skills and interests</a></li>
+              <li><a href="#links">My links</a></li>
+            </ul>
+          </li>
+
+          <li class="has-sub">
+            <button class="sub-toggle" aria-expanded="false">Learning Journey</button>
+            <ul class="submenu">
+              <li><a href="#journey">Overview</a></li>
+              <li><a href="#foundations">Foundations</a></li>
+              <li><a href="#landscape">Landscape</a></li>
+              <li><a href="#ecosystem">Ecosystem</a></li>
+              <li><a href="#lifecycle">Lifecycle</a></li>
+              <li><a href="#responsibility">Responsibility</a></li>
+              <li><a href="#innovation">Innovation</a></li>
+            </ul>
+          </li>
+
+          <li class="has-sub">
+            <button class="sub-toggle" aria-expanded="false">Selected Work</button>
+            <ul class="submenu">
+              <li><a href="#work">All artifacts</a></li>
+              <li><a href="#figma">Design Thinking and Figma</a></li>
+              <li><a href="#talk">Industry Talk</a></li>
+              <li><a href="#visit">Industry Visit</a></li>
+              <li><a href="#video">Lifecycle Video</a></li>
+              <li><a href="#acquisition">Data Acquisition</a></li>
+            </ul>
+          </li>
+
+          <li class="has-sub">
+            <button class="sub-toggle" aria-expanded="false">Summary</button>
+            <ul class="submenu">
+              <li><a href="#summary">What I learned</a></li>
+              <li><a href="#change">How my thinking changed</a></li>
+              <li><a href="#next">What I want to learn next</a></li>
+            </ul>
+          </li>
+
+          <li class="has-sub">
+            <button class="sub-toggle" aria-expanded="false">Sources</button>
+            <ul class="submenu">
+              <li><a href="#sources">Credits</a></li>
+              <li><a href="#tools">Tools and AI use</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-text">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ A. HOME ============ -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">SCST1133 Data Engineering Ecosystem</p>
+          <h1>Hi, I'm Your Name.</h1>
+          <p class="lead">A computing student learning how data travels from the place it is collected to the place it helps someone make a decision.</p>
+          <p><a class="button" href="#work">See my work</a></p>
+        </div>
+        <div class="hero-side">
+          <!-- Put your photo at images/profile-photo.jpg -->
+          <img src="images/profile-photo.jpg" alt="Photo of Your Name" class="photo"
+               onerror="this.style.display='none'">
+          <!-- Put the OFFICIAL UTM Faculty of Computing logo at images/utm-logo.png.
+               Do not stretch it or change its colours. -->
+          <img src="images/utm-logo.png" alt="Universiti Teknologi Malaysia, Faculty of Computing logo" class="logo"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="about">
+      <div class="wrap narrow">
+        <h2>About me</h2>
+        <p><strong>EDIT THIS:</strong> I am a first-year student in the Bachelor of Computer Science (Data Engineering) at Universiti Teknologi Malaysia. Write two or three sentences about why you chose this programme and what you hope to do after you graduate.</p>
+        <dl class="facts">
+          <div><dt>Programme</dt><dd>Your programme here</dd></div>
+          <div><dt>University</dt><dd>Universiti Teknologi Malaysia, Faculty of Computing</dd></div>
+          <div><dt>Course</dt><dd>SCST1133 Data Engineering Ecosystem</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block alt" id="skills">
+      <div class="wrap narrow">
+        <h2>Skills and interests</h2>
+        <ul class="chips">
+          <li>Python (beginner)</li>
+          <li>Spreadsheets</li>
+          <li>Figma</li>
+          <li>Teamwork</li>
+          <li>Data curiosity</li>
+        </ul>
+        <p class="hint">EDIT THIS: replace these with your real skills. Add certificates, workshops or awards here too if you have them.</p>
+      </div>
+    </section>
+
+    <section class="block" id="links">
+      <div class="wrap narrow">
+        <h2>My links</h2>
+        <ul class="link-list">
+          <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">My GitHub profile</a></li>
+          <li><a href="https://www.linkedin.com/in/YOUR-NAME" target="_blank" rel="noopener">My LinkedIn (optional)</a></li>
+        </ul>
+        <p class="hint">Do not put your phone number, home address or passwords on this page.</p>
+      </div>
+    </section>
+
+    <!-- ============ B. LEARNING JOURNEY ============ -->
+    <section class="block alt" id="journey">
+      <div class="wrap">
+        <h2>Learning journey</h2>
+        <p class="intro">The course moves through six themes. Each one builds on the one before it.</p>
+
+        <div class="journey">
+          <article id="foundations">
+            <h3>Foundations</h3>
+            <p>Computing concepts and digital tools. EDIT THIS: what did you learn about how computers and systems work?</p>
+          </article>
+          <article id="landscape">
+            <h3>Landscape</h3>
+            <p>What data engineering is and where it sits in the wider data world. EDIT THIS.</p>
+          </article>
+          <article id="ecosystem">
+            <h3>Ecosystem</h3>
+            <p>The roles, components and teamwork found in industry. EDIT THIS.</p>
+          </article>
+          <article id="lifecycle">
+            <h3>Lifecycle</h3>
+            <p>Data acquisition and the steps data goes through, from collection to use. EDIT THIS.</p>
+          </article>
+          <article id="responsibility">
+            <h3>Responsibility</h3>
+            <p>Data management, governance and ethics. EDIT THIS.</p>
+          </article>
+          <article id="innovation">
+            <h3>Innovation</h3>
+            <p>Emerging areas and design thinking. EDIT THIS.</p>
+          </article>
+        </div>
+        <p class="hint">Tip: show how the themes connect. For example, how did your Foundations learning help you understand the Lifecycle?</p>
+      </div>
+    </section>
+
+    <!-- ============ C + D. SELECTED WORK AND REFLECTION ============ -->
+    <section class="block" id="work">
+      <div class="wrap">
+        <h2>Selected work and reflection</h2>
+        <p class="intro">Each artifact has its own reflection underneath: what I learned, a challenge, the course outcome it shows, and what I would improve.</p>
+
+        <!-- ARTIFACT 1 -->
+        <article class="artifact" id="figma">
+          <h3>Design Thinking and Figma project</h3>
+          <p class="tag">Shows CLO3 (Develop)</p>
+          <img src="images/figma-screenshot.png" alt="Screenshot of my Figma prototype" onerror="this.style.display='none'">
+          <p><strong>What it is:</strong> EDIT THIS. Describe the problem, your idea and your own part in the team.</p>
+          <p><a href="https://www.figma.com/YOUR-LINK" target="_blank" rel="noopener">Open the Figma prototype</a></p>
+          <details class="reflection" open>
+            <summary>My reflection</summary>
+            <dl>
+              <dt>What I learned</dt><dd>EDIT THIS</dd>
+              <dt>A challenge or decision</dt><dd>EDIT THIS</dd>
+              <dt>Link to the course</dt><dd>EDIT THIS: which concept and which CLO?</dd>
+              <dt>What I would improve</dt><dd>EDIT THIS</dd>
+            </dl>
+          </details>
+        </article>
+
+        <!-- ARTIFACT 2 -->
+        <article class="artifact" id="talk">
+          <h3>Industry Talk</h3>
+          <p class="tag">Shows CLO1 (Explain)</p>
+          <p><strong>What it is:</strong> EDIT THIS. Who spoke, and what was the topic?</p>
+          <p><a href="artifacts/industry-talk.pdf" target="_blank" rel="noopener">Read my poster or report (PDF)</a></p>
+          <details class="reflection" open>
+            <summary>My reflection</summary>
+            <dl>
+              <dt>What I learned</dt><dd>EDIT THIS</dd>
+              <dt>A challenge or decision</dt><dd>EDIT THIS</dd>
+              <dt>Link to the course</dt><dd>EDIT THIS</dd>
+              <dt>What I would improve</dt><dd>EDIT THIS</dd>
+            </dl>
+          </details>
+        </article>
+
+        <!-- ARTIFACT 3 -->
+        <article class="artifact" id="visit">
+          <h3>Industry Visit</h3>
+          <p class="tag">Shows CLO1 (Explain)</p>
+          <img src="images/industry-visit.jpg" alt="Photo taken during the industry visit" onerror="this.style.display='none'">
+          <p><strong>What it is:</strong> EDIT THIS. Where did you go and what did you see? Only use photos you have permission to share.</p>
+          <details class="reflection" open>
+            <summary>My reflection</summary>
+            <dl>
+              <dt>What I learned</dt><dd>EDIT THIS</dd>
+              <dt>A challenge or decision</dt><dd>EDIT THIS</dd>
+              <dt>Link to the course</dt><dd>EDIT THIS</dd>
+              <dt>What I would improve</dt><dd>EDIT THIS</dd>
+            </dl>
+          </details>
+        </article>
+
+        <!-- ARTIFACT 4 -->
+        <article class="artifact" id="video">
+          <h3>Data Engineering Lifecycle video</h3>
+          <p class="tag">Shows CLO2 (Construct)</p>
+          <div class="video-box">
+            <!-- Replace VIDEO_ID with the part after "v=" in your YouTube link -->
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="My Data Engineering Lifecycle video"
+                    loading="lazy" allowfullscreen></iframe>
+          </div>
+          <p><strong>What it is:</strong> EDIT THIS. Explain the lifecycle choices you made in the video.</p>
+          <details class="reflection" open>
+            <summary>My reflection</summary>
+            <dl>
+              <dt>What I learned</dt><dd>EDIT THIS</dd>
+              <dt>A challenge or decision</dt><dd>EDIT THIS</dd>
+              <dt>Link to the course</dt><dd>EDIT THIS</dd>
+              <dt>What I would improve</dt><dd>EDIT THIS</dd>
+            </dl>
+          </details>
+        </article>
+
+        <!-- ARTIFACT 5 -->
+        <article class="artifact" id="acquisition">
+          <h3>Data acquisition work</h3>
+          <p class="tag">Shows CLO2 (Construct)</p>
+          <p><strong>What it is:</strong> EDIT THIS. What data did you collect, how, with which tools, and how did you check its quality?</p>
+          <details class="reflection" open>
+            <summary>My reflection</summary>
+            <dl>
+              <dt>What I learned</dt><dd>EDIT THIS</dd>
+              <dt>A challenge or decision</dt><dd>EDIT THIS</dd>
+              <dt>Link to the course</dt><dd>EDIT THIS</dd>
+              <dt>What I would improve</dt><dd>EDIT THIS</dd>
+            </dl>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ E. COURSE SUMMARY ============ -->
+    <section class="block alt" id="summary">
+      <div class="wrap narrow">
+        <h2>Course learning summary</h2>
+        <h3>What I learned</h3>
+        <p>EDIT THIS: the knowledge and skills you gained during SCST1133.</p>
+
+        <h3 id="change">How my thinking changed</h3>
+        <p>EDIT THIS: what did you think data engineering was before the course, and what do you think now?</p>
+
+        <h3 id="next">What I want to learn next</h3>
+        <p>EDIT THIS: name specific things, for example SQL, cloud tools or data pipelines.</p>
+      </div>
+    </section>
+
+    <!-- ============ F. SOURCES ============ -->
+    <section class="block" id="sources">
+      <div class="wrap narrow">
+        <h2>Sources and acknowledgements</h2>
+        <p>Credit everything that is not yours: images, data, code, text and templates.</p>
+        <ul>
+          <li>EDIT THIS: Photo credits, dataset names and links, and any code you borrowed.</li>
+          <li>UTM Faculty of Computing logo: used as provided by the faculty.</li>
+        </ul>
+
+        <h3 id="tools">Tools and AI use</h3>
+        <p>EDIT THIS: say which digital or AI tools helped you, what you used them for, and how you checked the result. Follow the instructions given in class.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>SCST1133 Data Engineering Ecosystem · Faculty of Computing, Universiti Teknologi Malaysia</p>
+      <p>© 2026 Your Name</p>
+    </div>
+  </footer>
+</body>
+</html>
