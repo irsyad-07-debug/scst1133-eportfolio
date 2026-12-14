@@ -208,6 +208,21 @@ img { max-width: 100%; height: auto; }
   width: 14px; height: 14px; border-radius: 50%;
   background: #4f8cff; border: 3px solid #fff;
 }
+/* Effect timbul */
+.edu-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+.edu-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.edu-item:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+.edu-item:nth-child(2) { transition-delay: 0.15s; }
+.edu-item:nth-child(3) { transition-delay: 0.3s; }
 .edu-year { font-size: 0.85rem; font-weight: 700; color: #4f8cff; }
 .edu-item h3 { margin: 0.2rem 0; }
 .edu-item p { margin: 0.2rem 0 0; opacity: 0.85; }
