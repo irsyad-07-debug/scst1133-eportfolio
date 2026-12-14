@@ -226,6 +226,7 @@ img { max-width: 100%; height: auto; }
 .edu-year { font-size: 0.85rem; font-weight: 700; color: #4f8cff; }
 .edu-item h3 { margin: 0.2rem 0; }
 .edu-item p { margin: 0.2rem 0 0; opacity: 0.85; }
+
 /* Kotak boleh kembang */
 .collapsible { overflow: hidden; }
 
