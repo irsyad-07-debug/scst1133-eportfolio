@@ -200,3 +200,14 @@ img { max-width: 100%; height: auto; }
 @media print {
   .site-header, .skip { display: none; }
 }
+.edu-section { max-width: 800px; margin: 3rem auto; padding: 0 1rem; }
+.edu-timeline { position: relative; padding-left: 2rem; border-left: 3px solid #4f8cff; }
+.edu-item { position: relative; margin-bottom: 2rem; }
+.edu-item::before {
+  content: ""; position: absolute; left: -2.65rem; top: 0.3rem;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #4f8cff; border: 3px solid #fff;
+}
+.edu-year { font-size: 0.85rem; font-weight: 700; color: #4f8cff; }
+.edu-item h3 { margin: 0.2rem 0; }
+.edu-item p { margin: 0.2rem 0 0; opacity: 0.85; }
