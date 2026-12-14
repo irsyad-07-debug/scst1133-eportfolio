@@ -63,46 +63,67 @@ menu.querySelectorAll("a").forEach(function (link) {
 document.addEventListener("click", function (e) {
   if (!e.target.closest(".site-header")) closeAllGroups();
 });
-// Scroll reveal
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('show');
-      revealObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.2 });
-
-document.querySelectorAll('.edu-item').forEach(el => revealObserver.observe(el));
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") closeAllGroups();
 });
-// Collapsible work boxes
-document.querySelectorAll('.collapsible').forEach(box => {
-  const header = box.firstElementChild;
-  header.classList.add('collapse-header');
-  header.setAttribute('role', 'button');
-  header.setAttribute('tabindex', '0');
-  header.setAttribute('aria-expanded', 'false');
 
-  // bungkus semua elemen selain tajuk
-  const body = document.createElement('div');
-  body.className = 'collapse-body';
-  const inner = document.createElement('div');
-  inner.className = 'collapse-inner';
+
+// ===== 3. COLLAPSIBLE WORK BOXES =====
+document.querySelectorAll(".collapsible").forEach(function (box) {
+  var header = box.firstElementChild;
+  header.classList.add("collapse-header");
+  header.setAttribute("role", "button");
+  header.setAttribute("tabindex", "0");
+  header.setAttribute("aria-expanded", "false");
+
+  // wrap everything except the title
+  var body = document.createElement("div");
+  body.className = "collapse-body";
+  var inner = document.createElement("div");
+  inner.className = "collapse-inner";
   while (header.nextSibling) inner.appendChild(header.nextSibling);
   body.appendChild(inner);
   box.appendChild(body);
 
-  const toggle = () => {
-    const open = box.classList.toggle('open');
-    header.setAttribute('aria-expanded', open);
-  };
-  header.addEventListener('click', toggle);
-  header.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
+  function toggle() {
+    var open = box.classList.toggle("open");
+    header.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  header.addEventListener("click", toggle);
+  header.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       toggle();
     }
   });
 });
+
+
+// ===== 4. SCROLL REVEAL (timbul2 bila scroll) =====
+// Elements to animate. Add more selectors here if you want.
+var revealTargets = document.querySelectorAll(".edu-section h2, .edu-item, .artifact");
+
+// Stagger: each item in the same parent appears a little after the previous one
+var counters = new Map();
+revealTargets.forEach(function (el) {
+  var n = counters.get(el.parentElement) || 0;
+  el.style.setProperty("--delay", (n * 0.12) + "s");
+  counters.set(el.parentElement, n + 1);
+  el.classList.add("reveal");
+});
+
+if ("IntersectionObserver" in window) {
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+  revealTargets.forEach(function (el) { revealObserver.observe(el); });
+} else {
+  // very old browsers: just show everything
+  revealTargets.forEach(function (el) { el.classList.add("show"); });
+}
