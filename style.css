@@ -192,42 +192,92 @@ img { max-width: 100%; height: auto; }
   .narrow { margin-left: auto; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  body { transition: none; }
-}
-
 @media print {
   .site-header, .skip { display: none; }
 }
-.edu-section { max-width: 800px; margin: 3rem auto; padding: 0 1rem; }
-.edu-timeline { position: relative; padding-left: 2rem; border-left: 3px solid #4f8cff; }
-.edu-item { position: relative; margin-bottom: 2rem; }
-.edu-item::before {
-  content: ""; position: absolute; left: -2.65rem; top: 0.3rem;
-  width: 14px; height: 14px; border-radius: 50%;
-  background: #4f8cff; border: 3px solid #fff;
-}
-/* Effect timbul */
-.edu-item {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
-}
-.edu-item.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-.edu-item:hover {
-  transform: translateY(-6px) scale(1.02);
-}
-.edu-item:nth-child(2) { transition-delay: 0.15s; }
-.edu-item:nth-child(3) { transition-delay: 0.3s; }
-.edu-year { font-size: 0.85rem; font-weight: 700; color: #4f8cff; }
-.edu-item h3 { margin: 0.2rem 0; }
-.edu-item p { margin: 0.2rem 0 0; opacity: 0.85; }
 
-/* Kotak boleh kembang */
+
+/* =====================================================
+   EDUCATION JOURNEY (timeline)
+   Guna warna tema (--accent) jadi auto ikut light/dark mode
+   ===================================================== */
+.edu-section { max-width: 800px; margin: 3rem auto; padding: 0 1rem; }
+
+.edu-timeline {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 3px solid var(--accent);
+}
+
+.edu-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 20px 16px;
+}
+.edu-item:last-child { margin-bottom: 0; }
+
+/* titik pada garisan timeline */
+.edu-item::before {
+  content: "";
+  position: absolute;
+  left: -2.65rem;
+  top: 1.1rem;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.edu-year {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent);
+  padding: 2px 12px;
+  border-radius: 999px;
+}
+.edu-item h3 { margin: 0.5rem 0 0.2rem; }
+.edu-item p { margin: 0.2rem 0 0; color: var(--muted); }
+
+
+/* =====================================================
+   EFFECT TIMBUL2 (scroll reveal)
+   Class "reveal" dan "show" ditambah automatik oleh script.js
+   ===================================================== */
+.reveal { opacity: 0; }
+
+.reveal.show {
+  opacity: 1;
+  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* hover: kad naik sikit dengan bayang */
+.edu-item,
+.artifact {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.edu-item:hover,
+.artifact:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+.edu-item:hover { border-color: var(--accent); }
+
+
+/* =====================================================
+   KOTAK WORK BOLEH KEMBANG (collapsible)
+   ===================================================== */
 .collapsible { overflow: hidden; }
 
 .collapse-header {
@@ -238,16 +288,18 @@ img { max-width: 100%; height: auto; }
   gap: 1rem;
   user-select: none;
 }
+.collapse-header:hover { color: var(--accent); }
 .collapse-header::after {
   content: "▾";
   font-size: 1.2rem;
+  color: var(--accent);
   transition: transform 0.3s ease;
 }
 .collapsible.open .collapse-header::after {
   transform: rotate(180deg);
 }
 
-/* Animasi panjang/pendek yang smooth */
+/* animasi panjang/pendek yang smooth */
 .collapse-body {
   display: grid;
   grid-template-rows: 0fr;
@@ -259,4 +311,16 @@ img { max-width: 100%; height: auto; }
 .collapse-inner {
   overflow: hidden;
   min-height: 0;
+}
+
+
+/* =====================================================
+   ORANG YANG TAK SUKA ANIMASI (setting phone/PC)
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { transition: none; }
+  .reveal, .reveal.show { opacity: 1; animation: none; }
+  .edu-item:hover, .artifact:hover { transform: none; }
+  .collapse-body, .collapse-header::after { transition: none; }
 }
