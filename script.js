@@ -77,3 +77,32 @@ document.querySelectorAll('.edu-item').forEach(el => revealObserver.observe(el))
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") closeAllGroups();
 });
+// Collapsible work boxes
+document.querySelectorAll('.collapsible').forEach(box => {
+  const header = box.firstElementChild;
+  header.classList.add('collapse-header');
+  header.setAttribute('role', 'button');
+  header.setAttribute('tabindex', '0');
+  header.setAttribute('aria-expanded', 'false');
+
+  // bungkus semua elemen selain tajuk
+  const body = document.createElement('div');
+  body.className = 'collapse-body';
+  const inner = document.createElement('div');
+  inner.className = 'collapse-inner';
+  while (header.nextSibling) inner.appendChild(header.nextSibling);
+  body.appendChild(inner);
+  box.appendChild(body);
+
+  const toggle = () => {
+    const open = box.classList.toggle('open');
+    header.setAttribute('aria-expanded', open);
+  };
+  header.addEventListener('click', toggle);
+  header.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggle();
+    }
+  });
+});
