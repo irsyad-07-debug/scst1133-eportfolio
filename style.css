@@ -91,3 +91,172 @@ img { max-width: 100%; height: auto; }
 .sub-toggle:hover, .sub-toggle[aria-expanded="true"] { background: var(--bg-alt); }
 
 .submenu {
+  display: none;
+  position: absolute; top: 100%; left: 0; min-width: 230px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+.submenu a {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  color: var(--text); text-decoration: none;
+}
+.submenu a:hover { background: var(--bg-alt); color: var(--accent); }
+
+/* Opens when clicked (JS adds .open) or when the mouse hovers on a computer */
+.has-sub.open > .submenu { display: block; }
+@media (hover: hover) {
+  .has-sub:hover > .submenu { display: block; }
+}
+
+.menu-toggle {
+  display: none; font: inherit; color: var(--text);
+  background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+
+.theme-toggle {
+  font: inherit; color: var(--text); cursor: pointer;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 14px; display: flex; gap: 8px; align-items: center;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+
+/* ===== PAGE SECTIONS ===== */
+.hero { padding: 72px 0 56px; }
+.hero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: center; }
+.kicker { color: var(--muted); margin: 0 0 8px; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 34em; }
+
+.hero-side { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.photo { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 4px solid var(--accent); }
+.logo { max-width: 220px; background: #fff; padding: 8px; border-radius: 8px; } /* white box keeps the logo's colours correct in dark mode */
+
+.button {
+  display: inline-block; background: var(--accent); color: var(--accent-text);
+  padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;
+}
+.button:hover { filter: brightness(1.1); }
+
+.block { padding: 56px 0; }
+.alt { background: var(--bg-alt); }
+.intro { color: var(--muted); max-width: 40em; }
+.hint { color: var(--muted); font-size: 0.92rem; }
+
+.facts { display: grid; gap: 10px; margin: 20px 0 0; }
+.facts div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.facts dt { font-size: 0.85rem; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; }
+
+.link-list { padding-left: 20px; }
+
+.journey { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 24px 0; }
+.journey article { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 20px 16px; }
+.journey h3 { margin-top: 12px; color: var(--accent); }
+
+.artifact {
+  background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+  border-radius: 10px; padding: 8px 24px 24px; margin: 28px 0;
+}
+.tag { color: var(--muted); font-size: 0.9rem; margin-top: -4px; }
+.artifact img { border-radius: 8px; margin: 8px 0 16px; }
+
+.video-box { position: relative; padding-top: 56.25%; margin: 12px 0 16px; border-radius: 8px; overflow: hidden; background: #000; }
+.video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.reflection { background: var(--bg-alt); border-radius: 8px; padding: 12px 18px; margin-top: 16px; }
+.reflection summary { cursor: pointer; font-weight: 600; }
+.reflection dt { font-weight: 600; margin-top: 12px; }
+.reflection dd { margin: 2px 0 0; color: var(--muted); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.92rem; }
+.site-footer p { margin: 4px 0; }
+
+/* ===== PHONES AND SMALL SCREENS ===== */
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  .menu {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--card); border-bottom: 1px solid var(--line);
+    max-height: calc(100vh - 64px); overflow-y: auto; padding: 8px 4%;
+  }
+  .menu.open { display: block; }
+  .menu > ul { flex-direction: column; }
+  .sub-toggle { width: 100%; text-align: left; }
+  .submenu { position: static; box-shadow: none; border: 0; margin-left: 12px; }
+  .has-sub:hover > .submenu { display: none; }       /* tapping only, on phones */
+  .has-sub.open > .submenu { display: block; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-side { align-items: flex-start; }
+  .narrow { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { transition: none; }
+}
+
+@media print {
+  .site-header, .skip { display: none; }
+}
+.edu-section { max-width: 800px; margin: 3rem auto; padding: 0 1rem; }
+.edu-timeline { position: relative; padding-left: 2rem; border-left: 3px solid #4f8cff; }
+.edu-item { position: relative; margin-bottom: 2rem; }
+.edu-item::before {
+  content: ""; position: absolute; left: -2.65rem; top: 0.3rem;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #4f8cff; border: 3px solid #fff;
+}
+/* Effect timbul */
+.edu-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+.edu-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.edu-item:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+.edu-item:nth-child(2) { transition-delay: 0.15s; }
+.edu-item:nth-child(3) { transition-delay: 0.3s; }
+.edu-year { font-size: 0.85rem; font-weight: 700; color: #4f8cff; }
+.edu-item h3 { margin: 0.2rem 0; }
+.edu-item p { margin: 0.2rem 0 0; opacity: 0.85; }
+
+/* Kotak boleh kembang */
+.collapsible { overflow: hidden; }
+
+.collapse-header {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  user-select: none;
+}
+.collapse-header::after {
+  content: "▾";
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+.collapsible.open .collapse-header::after {
+  transform: rotate(180deg);
+}
+
+/* Animasi panjang/pendek yang smooth */
+.collapse-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.collapsible.open .collapse-body {
+  grid-template-rows: 1fr;
+}
+.collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
