@@ -63,6 +63,17 @@ menu.querySelectorAll("a").forEach(function (link) {
 document.addEventListener("click", function (e) {
   if (!e.target.closest(".site-header")) closeAllGroups();
 });
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.edu-item').forEach(el => revealObserver.observe(el));
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") closeAllGroups();
 });
