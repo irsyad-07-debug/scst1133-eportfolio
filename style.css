@@ -127,7 +127,7 @@ img { max-width: 100%; height: auto; }
 .lead { font-size: 1.2rem; color: var(--muted); max-width: 34em; }
 
 .hero-side { display: flex; flex-direction: column; align-items: center; gap: 20px; }
-.photo { width: 200px; height: 260px; object-fit: cover; object-position: top; border-radius: 12px; border: 4px solid var(--accent); }
+.photo { width: 200px; height: 260px; object-fit: cover; object-position: top; border-radius: 12px; border: 4px solid var(--accent);box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
 .logo { max-width: 220px; background: #fff; padding: 8px; border-radius: 8px; } /* white box keeps the logo's colours correct in dark mode */
 
 .button {
