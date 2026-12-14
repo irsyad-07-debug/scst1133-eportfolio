@@ -226,3 +226,36 @@ img { max-width: 100%; height: auto; }
 .edu-year { font-size: 0.85rem; font-weight: 700; color: #4f8cff; }
 .edu-item h3 { margin: 0.2rem 0; }
 .edu-item p { margin: 0.2rem 0 0; opacity: 0.85; }
+/* Kotak boleh kembang */
+.collapsible { overflow: hidden; }
+
+.collapse-header {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  user-select: none;
+}
+.collapse-header::after {
+  content: "▾";
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+.collapsible.open .collapse-header::after {
+  transform: rotate(180deg);
+}
+
+/* Animasi panjang/pendek yang smooth */
+.collapse-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.collapsible.open .collapse-body {
+  grid-template-rows: 1fr;
+}
+.collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
