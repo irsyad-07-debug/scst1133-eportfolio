@@ -324,10 +324,13 @@ img { max-width: 100%; height: auto; }
   .edu-item:hover, .artifact:hover { transform: none; }
   .collapse-body, .collapse-header::after { transition: none; }
 }
-/* Smaller photos for Industry Talk 1 and 2 */
-#talk images-work1,
-#talk2 images-work2,
-#talk3 img.talk-photo{
+/* Smaller photos for the industry talks */
+#talk img,
+#talk2 img,
+#talk3 img {
+  display: block;
+  width: 100%;
   max-width: 220px;
   height: 150px;
+  object-fit: contain;
 }
