@@ -324,10 +324,3 @@ img { max-width: 100%; height: auto; }
   .edu-item:hover, .artifact:hover { transform: none; }
   .collapse-body, .collapse-header::after { transition: none; }
 }
-.artifact img.talk-photo {
-  display: block;
-  width: 100%;
-  max-width: 500px;
-  height: 300px;
-  object-fit: cover;
-}
