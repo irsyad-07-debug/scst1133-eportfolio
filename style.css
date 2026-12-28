@@ -328,6 +328,6 @@ img { max-width: 100%; height: auto; }
 #talk images-work1,
 #talk2 images-work2,
 #talk3 img.talk-photo{
-  max-width: 300px;
-  height: 200px;
+  max-width: 220px;
+  height: 150px;
 }
