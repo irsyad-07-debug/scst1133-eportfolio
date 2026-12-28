@@ -325,8 +325,8 @@ img { max-width: 100%; height: auto; }
   .collapse-body, .collapse-header::after { transition: none; }
 }
 /* Smaller photos for Industry Talk 1 and 2 */
-#talk img.talk-photo,
-#talk2 img.talk-photo,
+#talk images-work1,
+#talk2 images-work2,
 #talk3 img.talk-photo{
   max-width: 300px;
   height: 200px;
